@@ -17,6 +17,7 @@
 
 ;(define font '|ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace|)
 (define font "Space Grotesk")
+(define font-src "/fonts/space-grotesk.woff2")
 (define font-weight-normal 400)
 (define font-weight-bold   600)
 (define font-size          '|1.15rem|)
@@ -51,6 +52,11 @@
   (file->string "pygments.css")
   (css-expr->css
     (css-expr
+      [|@font-face| #:font-family ,font
+                    #:src ((apply url ,font-src) (apply format "woff2"))
+                    #:font-weight (300 700)
+                    #:font-display swap]
+
       [* #:box-sizing border-box]
 
       [body #:margin (0 auto)

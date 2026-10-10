@@ -8,7 +8,7 @@
 (define art     (file->string "art.txt"))
 (define email   (string-append "uiop@" host))
 (define out-dir "./")
-(define assets  (list "buttons" "favicon.ico"))
+(define assets  (list "buttons" "fonts" "favicon.ico"))
 (define blog-dir "blog")
 (define content-file "_index.md")
 
@@ -26,12 +26,6 @@
      (meta (@ (name "description") (content ,description)))
      (meta (@ (name "theme-color") (content ,(symbol->string color-bg))))
      (link (@ (rel "canonical") (href ,(string-append "https://" host path))))
-     (link (@ (rel "preconnect") (href "https://fonts.googleapis.com")))
-     (link (@ (rel "preconnect")
-              (href "https://fonts.gstatic.com")
-              (crossorigin)))
-     (link (@ (href "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap")
-              (rel "stylesheet")))
      (style ,css)
      (title ,title)))
 
